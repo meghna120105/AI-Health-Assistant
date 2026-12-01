@@ -1,0 +1,5 @@
+Title: Diabetes tests and blood glucose
+Source: National Institute of Diabetes and Digestive and Kidney Diseases — Diabetes Tests & Diagnosis
+URL: https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis
+
+Blood glucose results depend on the type of test, whether a person was fasting, and the laboratory's reference range. A single result generally cannot diagnose diabetes. Clinicians may use fasting plasma glucose, A1C, an oral glucose tolerance test, or other tests, and may repeat a result to confirm it. People should discuss results with a qualified health professional, who can consider symptoms, medicines, and other health factors.

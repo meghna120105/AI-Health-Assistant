@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fafaf7" />
+  <meta name="description" content="Aarogya AI — evidence-backed health information and medical report guidance." />
+  <title>Aarogya AI — Health Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section id="authScreen" class="auth-screen" aria-labelledby="authTitle">
+    <div class="auth-card">
+      <a class="brand auth-brand" href="#" aria-label="Aarogya AI">
+        <span class="brand-mark"><span></span><i></i></span>
+        <span class="brand-copy"><strong>Aarogya</strong><small>AI HEALTH ASSISTANT</small></span>
+      </a>
+      <h1 id="authTitle">Welcome back</h1>
+      <p class="auth-intro">Sign in to your local Aarogya account.</p>
+      <div class="auth-tabs" role="tablist" aria-label="Account access">
+        <button id="loginTab" class="active" type="button" role="tab" aria-selected="true" aria-controls="loginForm">Sign in</button>
+        <button id="registerTab" type="button" role="tab" aria-selected="false" aria-controls="registerForm">Create account</button>
+      </div>
+      <form id="loginForm" class="auth-form" autocomplete="on">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" name="email" autocomplete="username" maxlength="254" required />
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" name="password" autocomplete="current-password" maxlength="128" required />
+        <button class="auth-submit" type="submit">Sign in</button>
+      </form>
+      <form id="registerForm" class="auth-form" autocomplete="on" hidden>
+        <label for="registerEmail">Email</label>
+        <input id="registerEmail" type="email" name="email" autocomplete="username" maxlength="254" required />
+        <label for="registerPassword">Password</label>
+        <input id="registerPassword" type="password" name="password" autocomplete="new-password" minlength="12" maxlength="128" required />
+        <small>Use at least 12 characters.</small>
+        <label for="registerPasswordConfirm">Confirm password</label>
+        <input id="registerPasswordConfirm" type="password" autocomplete="new-password" minlength="12" maxlength="128" required />
+        <button class="auth-submit" type="submit">Create account</button>
+      </form>
+      <p id="authError" class="auth-error" role="alert" hidden></p>
+      <p class="auth-privacy">Accounts are stored on this computer. Chats and uploaded reports are not saved. There is no email verification or password reset.</p>
+    </div>
+  </section>
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Aarogya AI home">
+        <span class="brand-mark"><span></span><i></i></span>
+        <span class="brand-copy"><strong>Aarogya</strong><small>AI HEALTH ASSISTANT</small></span>
+      </a>
+      <button class="new-chat" id="newChat"><span>＋</span> New consultation</button>
+      <nav class="main-nav">
+        <button class="nav-item active" data-section="Assistant"><span class="nav-icon">◉</span>Assistant</button>
+        <button class="nav-item" data-section="Medical reports"><span class="nav-icon">▤</span>Medical reports</button>
+        <button class="nav-item" data-section="Health trends"><span class="nav-icon">⌁</span>Health trends</button>
+        <button class="nav-item" data-section="Knowledge base"><span class="nav-icon">◈</span>Knowledge base</button>
+      </nav>
+      <div class="recent"><div class="section-label">RECENT</div>
+        <p class="recent-empty">No saved consultations</p>
+      </div>
+      <div class="sidebar-spacer"></div>
+      <div class="privacy"><span class="lock">ⓘ</span><p>PDF text is sent to OpenRouter.<br />Uploaded files are not saved here.</p></div>
+      <div class="profile"><div class="avatar" id="profileAvatar">A</div><div><strong id="profileEmail">Local session</strong><small>Account</small></div><button id="accountButton" aria-label="Account settings">···</button></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="mobile-header"><button id="menuToggle" aria-label="Open menu">☰</button><a class="brand" href="#"><span class="brand-mark"><span></span><i></i></span><span class="brand-copy"><strong>Aarogya</strong><small>AI HEALTH ASSISTANT</small></span></a><button class="icon-button" aria-label="Notifications">♧</button></header>
+      <div class="page-content">
+        <div class="center-column">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> EVIDENCE-BACKED GUIDANCE <span class="live-status">LOCAL APP</span></div>
+          <div class="heading-row"><div><h1 id="pageTitle">How can I help with your<br class="desktop-break" /> health today?</h1><p class="page-subtitle">Clear, thoughtful guidance to help you understand your health.</p></div><button class="share-button" aria-label="Share conversation">↗ <span>Share</span></button></div>
+          <div id="connectionStatus" class="connection-status" role="status" hidden></div>
+          <section class="conversation" aria-label="Current conversation">
+            <article class="answer-card welcome-card" id="welcomeCard">
+              <div class="answer-top"><div class="assistant-mark">✳</div><div><div class="assistant-name">Aarogya <span>AI HEALTH ASSISTANT</span></div><div class="answer-title">A clear place to start</div></div></div>
+              <p class="summary">Ask a general health question or attach a text-based PDF report. No patient information is preloaded or saved in this session.</p>
+              <div class="disclaimer"><span>ⓘ</span> For information only, not a diagnosis. Please consult a qualified doctor.</div>
+            </article>
+          </section>
+          <section id="sourceLibrary" class="source-library" aria-label="Health fact sheets" hidden>
+            <h2>Health fact sheets</h2>
+            <p>These are public sources used to support health answers.</p>
+            <div id="sourceList" class="source-list"></div>
+          </section>
+          <div class="composer-area"><div class="quick-replies"><button>What can affect blood glucose results? <span>↗</span></button><button>What does vitamin D do? <span>↗</span></button></div><form class="composer" id="chatForm"><button type="button" class="attach-button" aria-label="Attach a report">＋</button><input id="chatInput" placeholder="Ask a general health question..." aria-label="Ask a health question" /><span class="composer-divider"></span><button class="send-button" type="submit">Send <span>↑</span></button></form><input id="reportFile" type="file" accept="application/pdf,.pdf" hidden /><div class="upload-disclosure">PDF text is sent to OpenRouter for processing. Upload only a report you are comfortable sharing.</div><div class="composer-note">Aarogya AI can make mistakes. Always check important health decisions with a clinician.</div></div>
+        </div>
+        <aside class="right-panel" aria-label="Health overview">
+          <section class="panel-card reasoning-card"><div class="panel-heading"><span class="panel-icon">✳</span><h2>Agent reasoning</h2><button aria-label="About agent reasoning">ⓘ</button></div><div class="reasoning-list"><div class="reason-step"><span class="step-check">·</span><span>Waiting for a question</span></div></div><div class="strength-row"><span>Fact-sheet sources</span><strong>Not assessed</strong></div><div class="strength-track"><span style="width:0"></span></div><div class="strength-note">Shown after a response is prepared</div></section>
+          <div class="vitals-grid"><div class="example-label">EXAMPLE ONLY · NOT PATIENT DATA</div><section class="panel-card vital-card"><div class="vital-label"><span class="vital-icon heart">♡</span> Example heart rate</div><div class="vital-value">72 <small>bpm</small></div><div class="vital-foot">Illustrative reading only</div></section><section class="panel-card vital-card"><div class="vital-label"><span class="vital-icon oxygen">◌</span> Example SpO₂</div><div class="vital-value">98 <small>%</small></div><div class="vital-foot">Illustrative reading only</div></section></div>
+          <section class="panel-card trend-card"><div class="trend-header"><div><div class="panel-heading"><span class="panel-icon gold">⌁</span><h2>Example trend</h2></div><p>EXAMPLE ONLY · not patient data</p></div><button class="trend-menu" aria-label="Trend options">···</button></div><div class="chart-wrap"><div class="chart-y"><span>14</span><span>12</span><span>10</span><span>8</span></div><div class="chart"><div class="normal-band"><span>Illustrative</span></div><svg viewBox="0 0 260 108" preserveAspectRatio="none" role="img" aria-label="Illustrative example trend, not patient data"><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1e3a8a" stop-opacity=".13"/><stop offset="1" stop-color="#1e3a8a" stop-opacity="0"/></linearGradient></defs><path d="M0 38 L85 27 L170 45 L258 71 L258 108 L0 108Z" fill="url(#chartFill)"/><path d="M0 38 L85 27 L170 45 L258 71" fill="none" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="258" cy="71" r="5" fill="#ff5470" stroke="white" stroke-width="3"/></svg><div class="chart-x"><span>Jan</span><span>Mar</span><span>Jun</span><span>Oct</span></div></div></div><div class="trend-foot"><span><i></i> Example values</span><strong>Illustrative <small>only</small></strong></div></section>
+          <section class="emergency-card"><div class="emergency-icon">＋</div><div><h2>Need urgent help?</h2><p>If symptoms feel severe, contact emergency services right away.</p></div><button id="emergencyButton">Emergency info <span>↗</span></button><div class="emergency-bottom"><span>Numbers vary by location</span><span>›</span></div></section>
+          <div class="secure-note"><span>ⓘ</span> Report text is sent to OpenRouter <span class="secure-dot">●</span></div>
+        </aside>
+      </div>
+      <footer class="page-footer"><span>✳</span> Aarogya AI provides health information, not medical care.</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modal" class="modal" aria-hidden="true"><div class="modal-backdrop"></div><div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" aria-label="Close">×</button><div class="modal-icon">＋</div><div class="eyebrow">HELP IS AVAILABLE</div><h2 id="modalTitle">If this may be an emergency</h2><p>Call your local emergency number now, or go to the nearest emergency department. Do not wait for an online response if you have severe or rapidly worsening symptoms.</p><div class="modal-actions"><button class="modal-primary" id="modalDone">I understand</button><span>Emergency numbers vary by location.</span></div><small>Aarogya AI is not an emergency service.</small></div></div>
+  <div id="accountModal" class="modal account-modal" aria-hidden="true" hidden>
+    <div class="modal-backdrop account-backdrop"></div>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+      <button class="modal-close" id="accountClose" aria-label="Close account settings">×</button>
+      <div class="eyebrow">LOCAL ACCOUNT</div>
+      <h2 id="accountTitle">Change password</h2>
+      <p id="accountEmail"></p>
+      <form id="changePasswordForm" class="auth-form">
+        <label for="currentPassword">Current password</label>
+        <input id="currentPassword" type="password" autocomplete="current-password" maxlength="128" required />
+        <label for="newPassword">New password</label>
+        <input id="newPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" required />
+        <small>Use at least 12 characters. Other active sessions will be signed out.</small>
+        <label for="confirmNewPassword">Confirm new password</label>
+        <input id="confirmNewPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" required />
+        <button class="auth-submit" type="submit">Update password</button>
+      </form>
+      <p id="accountMessage" class="auth-message" role="status"></p>
+      <button id="logoutButton" class="logout-button" type="button">Sign out</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
